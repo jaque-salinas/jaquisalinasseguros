@@ -462,8 +462,11 @@
 
 /* ===== CURSOR DE CARRITO (fuera del IIFE principal: se agrega al final) ===== */
 
-/* ===== CURSOR DE CARRITO ANIMADO ===== */
+/* ===== CURSOR DE CARRITO ANIMADO — DESACTIVADO ===== */
+/* Manda el cursor personalizado JS de la usuaria (CSS, data-URI base64).
+   Este IIFE queda inerte con el return siguiente; el resto del script no se toca. */
 (function () {
+  return; /* cursor de coche desactivado */
   var car = document.getElementById('carCursor');
   if (!car) return;
   if (!window.matchMedia || !window.matchMedia('(pointer: fine)').matches) return;

@@ -137,7 +137,7 @@ a{color:var(--teal)}
   background:#25d366;color:#fff;display:flex;align-items:center;justify-content:center;
   box-shadow:0 10px 26px rgba(0,0,0,.3);transition:.25s}
 .wa-float:hover{transform:scale(1.08)}
-.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .8s cubic-bezier(.22,.61,.36,1),transform .8s cubic-bezier(.22,.61,.36,1)}
 .reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion: reduce){
   .reveal{opacity:1;transform:none;transition:none}
@@ -179,19 +179,19 @@ a{color:var(--teal)}
   font-size:.85rem;letter-spacing:.14em;text-transform:uppercase}
 .v-play{font-size:1.7rem;color:var(--gold-soft)}
 #carCursor{position:fixed;left:0;top:0;z-index:9999;pointer-events:none;opacity:0;transition:opacity .3s;
-  filter:drop-shadow(0 4px 6px rgba(0,0,0,.35))}
+  filter:drop-shadow(0 4px 6px rgba(0,0,0,.35));display:none!important} /* Cursor de coche DESACTIVADO: manda el cursor JS de la usuaria (ver final del CSS) */
 #carCursor .wheel{transform-box:fill-box;transform-origin:center;animation:spin .45s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 @media (pointer:fine){
-  body, a, button, .faq-q{cursor:none}
+  /* Cursor de coche desactivado: el cursor JS de la usuaria manda (ver final del CSS). */
+  #carCursor{display:none!important}
 }
 @media (pointer:coarse){
   #carCursor{display:none}
 }
 @media (prefers-reduced-motion: reduce){
-  .hero-logo,.hero-photo img{animation:none}
+  .hero-logo,.hero-photo img,.about-photo img{animation:none}
   #carCursor{display:none}
-  body, a, button, .faq-q{cursor:auto}
 }
 
 /* ===== BOT INTEGRADO ===== */
@@ -221,3 +221,24 @@ a{color:var(--teal)}
 
 /* Formulario de Google incrustado */
 #formEmbed iframe{width:100%;height:640px;border:0;background:#fff;box-shadow:0 8px 24px rgba(7,48,58,.12)}
+
+/* ===== ANIMACIÓN CÁLIDA — hover con elevación suave y flotación ===== */
+/* El reveal al hacer scroll ya existe (.reveal + IntersectionObserver en script.js);
+   aquí se suaviza su easing (ver .reveal) y se añade elevación cálida al pasar el cursor. */
+.step,.ct-card,.v-frame,.faq-item,.ct-info{transition:transform .35s ease,box-shadow .35s ease}
+.step:hover,.ct-card:hover,.v-frame:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(12,70,84,.14)}
+.g-card{transition:transform .35s ease,box-shadow .35s ease}
+.g-card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(12,70,84,.16)}
+.faq-item:hover{box-shadow:0 10px 26px rgba(12,70,84,.10)}
+.ct-info:hover{box-shadow:0 12px 30px rgba(12,70,84,.10)}
+.about-photo img{animation:floaty 8s ease-in-out infinite} /* flotación suave, igual que el hero */
+.hero-photo img:hover,.about-photo img:hover{box-shadow:0 26px 56px rgba(12,70,84,.28)}
+
+/* ===== CURSOR PERSONALIZADO JS DE LA USUARIA (manda sobre el cursor de coche) ===== */
+/* Monograma JS de image-4ba99daf.png con colores invertidos con PIL
+   (fondo oscuro #0c4654 -> claro #f3b9ab; monograma blanco -> oscuro),
+   recortado al motivo y redimensionado a 32x32. Hotspot 16 16 (centro).
+   Va al final del CSS para prevalecer sobre los cursor:pointer anteriores. */
+html,body,a,button,.btn,.faq-q,.lang-switch button,#botBtn,#botClose,.bot-chip,.card-link,.wa-float{
+  cursor:url("data:image/png;base64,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") 16 16, auto;
+}
